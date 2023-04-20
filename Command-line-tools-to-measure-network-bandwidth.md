@@ -2,7 +2,7 @@ There are several tools you can use to measure network bandwidth in Linux:
 
 1. `iperf`: `iperf` is a popular command-line tool used to measure network bandwidth between two devices. To use it, you need to install it on both the client and server machines. On the server machine, run the command `iperf -s` to start the server. On the client machine, run the command `iperf -c <server IP>` to initiate the test.
 
-2. `nload`: nload is a console-based tool that provides real-time monitoring of network traffic. It displays the current network usage in a graph format. You can install it using the command `sudo apt-get install nload`. Once installed, run the command `nload` to start monitoring network traffic.
+2. `nload`: nload is a console-based tool that provides real-time monitoring of network traffic. It displays the current network usage in a graph format. You can install it using the command `sudo apt-get install nload`. Once installed, run the command `nload` to start monitoring network traffic. [Source code](https://github.com/rolandriegel/nload) (last commit was 5 years ago)
 
 3. `iftop`: `iftop` is another console-based tool that displays network usage in real-time. It shows the current bandwidth usage for each network connection. You can install it using the command `sudo apt-get install iftop`. Once installed, run the command `sudo iftop -i <interface>` to start monitoring network traffic on a specific interface.
 
