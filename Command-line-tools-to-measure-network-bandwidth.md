@@ -4,7 +4,7 @@ There are several tools you can use to measure network bandwidth in Linux:
 
 2. `nload`: nload is a console-based tool that provides real-time monitoring of network traffic. It displays the current network usage in a graph format. You can install it using the command `sudo apt-get install nload`. Once installed, run the command `nload` to start monitoring network traffic. [Source code](https://github.com/rolandriegel/nload) (last commit was 5 years ago)
 
-3. `iftop`: `iftop` is another console-based tool that displays network usage in real-time. It shows the current bandwidth usage for each network connection. You can install it using the command `sudo apt-get install iftop`. Once installed, run the command `sudo iftop -i <interface>` to start monitoring network traffic on a specific interface.
+3. `iftop`: `iftop` is another console-based tool that displays network usage in real-time. It shows the current bandwidth usage for each network connection. You can install it using the command `sudo apt-get install iftop`. Once installed, run the command `sudo iftop -i <interface>` to start monitoring network traffic on a specific interface. [Source Code](https://github.com/soarpenguin/iftop)(last commit 11 years ago)
 
 4. `vnstat`: vnstat is a command-line tool that provides daily, weekly, and monthly network traffic reports. You can install it using the command `sudo apt-get install vnstat`. Once installed, run the command `vnstat` to view the current network usage statistics. You can also use the `vnstat -d`, `vnstat -w`, and `vnstat -m` commands to view daily, weekly, and monthly network usage statistics, respectively.
 
