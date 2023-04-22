@@ -40,3 +40,14 @@ Size of kernel
 * Log file(e.g. /var/log/mesages) has kernel messages and more
 * tail -f /var/log/messages can be handy
 * view systemd, kernel and journal logs with `journalctl -t kernel`
+
+## Virtual Filesystems
+* the `proc` and `sysfs` filesystems are virtual filesystems
+* their contents are not stored on disk
+* each file and directory entry has an associated function in the kernel that produces the contents on demand
+
+### proc
+* the proc filesystems is mounted on `/proc` at boot
+* `proc` gets its name from "process"
+* `proc` contains lots of process info and lots more
+* kernel tunable variables are an important part of `proc`
