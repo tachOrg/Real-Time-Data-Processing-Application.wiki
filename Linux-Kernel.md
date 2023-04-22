@@ -104,3 +104,28 @@ read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0@>\2\0\0\0\0\0"..., 832) 
 read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0"..., 4096) = 292
 read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0"..., 4096) = 167
 ```
+
+## GRUB
+
+* GRUB comes after POST and the BIOS
+* GRUB is installed in a special place on disk
+* GRUB loads the kernel, initial root filesystem, sets up the kernel command line and then transfers control to the kernel
+* Can be interrupted and you can interact with it
+
+### Configuring GRUB
+
+* `grub.conf`
+* `/etc/default/grub`
+* `/etc/grub.d`
+
+### Initial Root filesystem
+
+* Frequently start up by mounting a filesystem from RAM. The filesystem that contains `/` is called the root file system
+* Initial RAM disk or RAM filesystem(`initrd`) is used to provide drivers and support for mounting the system's real root file system
+* `initrd` has an `init` program that the kernel runs first
+* WHen the `init` from the `initrd` terminates, the Linux kernel starts init again, but this time from the real filesystem, which is commonly on disk
+* Historically that program was called `init`. Now `init` may be a link to `systemd`
+* the process is responsible for starting up system services such as `daemons` like a web server
+
+### System Services
+* `systemd` service files are under the `/etc/systemd/system`
