@@ -31,4 +31,12 @@ Size of kernel
 * There are about 300
 * They are called through the standard library (e.g. `libc`)
 * Standard library uses architecture dependent means to invoke the system call mechanism
-* 
+
+### Read messages from the kernel
+* printk() is the kernel's function for code to print messages. It's like C's printf()
+* It is sent to RAM buffer and the system console
+* Logging daemon may send to file or elsewhere
+* `dmesg` shows RAM buffer message from kernel
+* Log file(e.g. /var/log/mesages) has kernel messages and more
+* tail -f /var/log/messages can be handy
+* view systemd, kernel and journal logs with `journalctl -t kernel`
