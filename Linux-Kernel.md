@@ -126,6 +126,15 @@ read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0"..., 4096) 
 * WHen the `init` from the `initrd` terminates, the Linux kernel starts init again, but this time from the real filesystem, which is commonly on disk
 * Historically that program was called `init`. Now `init` may be a link to `systemd`
 * the process is responsible for starting up system services such as `daemons` like a web server
+```
+pmora@ubuntu-22:~$ which init
+/usr/sbin/init
+pmora@ubuntu-22:~$ ls -l /usr/sbin/init
+lrwxrwxrwx 1 root root 20 mar  2 06:58 /usr/sbin/init -> /lib/systemd/systemd
+pmora@ubuntu-22:~$ file /lib/systemd/systemd
+/lib/systemd/systemd: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=60be22f08f4e333e0741e8b3dd2ec244a64938ea, for GNU/Linux 3.2.0, stripped
+```
 
 ### System Services
 * `systemd` service files are under the `/etc/systemd/system`
+
