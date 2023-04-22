@@ -46,8 +46,61 @@ Size of kernel
 * their contents are not stored on disk
 * each file and directory entry has an associated function in the kernel that produces the contents on demand
 
-### proc
+### proc Process Info
 * the proc filesystems is mounted on `/proc` at boot
 * `proc` gets its name from "process"
 * `proc` contains lots of process info and lots more
 * kernel tunable variables are an important part of `proc`
+* each process has a directory named with its PID
+* it has info on memory, program, files and lots more
+* hundreds of files and directories per process
+* threads have entries under the directory "task"
+* Example
+```
+pmora@ubuntu-22:/boot$ ps -l
+F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
+0 S  1000    5325    5297  0  80   0 -  5037 do_wai pts/0    00:00:00 bash
+0 R  1000   79753    5325  0  80   0 -  5404 -      pts/0    00:00:00 ps
+pmora@ubuntu-22:/boot$ cd /proc/5325
+pmora@ubuntu-22:/proc/5325$
+```
+
+### /sys
+* the sysfs filesystem is mounted on `/sys` at boot
+* `sysfs` is for "kernel objetct" info
+* in particular, it is hardware info
+
+### tty
+* print device for your window
+```
+pmora@ubuntu-22:/proc/5325/fd$ tty
+/dev/pts/0
+```
+
+### free
+* print free RAM
+
+### see meminfo process
+```
+➜  ~ head /proc/meminfo
+MemTotal:       16218436 kB
+MemFree:        14497676 kB
+MemAvailable:   15365420 kB
+Buffers:          152600 kB
+Cached:           920084 kB
+SwapCached:            0 kB
+Active:           475968 kB
+Inactive:         798160 kB
+Active(anon):       2568 kB
+Inactive(anon):   187116 kB
+```
+
+### trace system calls and signals
+```
+strace
+
+➜  ~ strace date |& grep read
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0@>\2\0\0\0\0\0"..., 832) = 832
+read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0"..., 4096) = 292
+read(3, "TZif2\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0"..., 4096) = 167
+```
