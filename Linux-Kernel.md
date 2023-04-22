@@ -138,3 +138,14 @@ pmora@ubuntu-22:~$ file /lib/systemd/systemd
 ### System Services
 * `systemd` service files are under the `/etc/systemd/system`
 
+
+## LKM (Linux Kernel Modules)
+
+* An object file with a `.ko` suffix
+* Contains code to run in kernel space
+* Dynamically adds functionality to the kernel
+* Should be written in C and compiled for a particular kernel version - not binary compatible with other kernels
+* Modules are installed into a directory under `/lib/modules` with each installed kernel version having its own directory
+* The modules are organized in different subdirectories under the kernel version
+* There are also `config` files
+* Module files can be in any directory, but the mod probe utility is designed to look under `/lib/modules/'uname -r'`
