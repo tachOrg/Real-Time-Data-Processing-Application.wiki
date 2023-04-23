@@ -37,9 +37,11 @@ Size of kernel
 * It is sent to RAM buffer and the system console
 * Logging daemon may send to file or elsewhere
 * `dmesg` shows RAM buffer message from kernel
+* See dmesg live with `dmesg -wH`
 * Log file(e.g. /var/log/mesages) has kernel messages and more
 * tail -f /var/log/messages can be handy
-* view systemd, kernel and journal logs with `journalctl -t kernel`
+* Use `tail -f /var/log/kern.log` to view kernel events live
+* View systemd, kernel and journal logs with `journalctl -t kernel`
 
 ## Virtual Filesystems
 * the `proc` and `sysfs` filesystems are virtual filesystems
@@ -149,3 +151,7 @@ pmora@ubuntu-22:~$ file /lib/systemd/systemd
 * The modules are organized in different subdirectories under the kernel version
 * There are also `config` files
 * Module files can be in any directory, but the mod probe utility is designed to look under `/lib/modules/'uname -r'`
+* list modules loaded chronologically `lsmod`
+* remove a module with `rmmod`
+* module info `modinfo`
+* load a module `insmod`
