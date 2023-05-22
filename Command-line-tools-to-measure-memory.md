@@ -13,6 +13,7 @@ The `free` command is used to obtain system memory consumption data.
     
 - Swap total: This is the total amount of swap space available on your system, also measured in kilobytes or in the corresponding unit.
 <h6>Swap memory (swap)</h6>
-- Total swap: Total amount of swap memory available on the system.
-- Swap used: Indicates the amount of swap space currently being used.
-- Swap free: Represents the amount of swap space available and not used.
+
+- `Total swap`: Total amount of swap memory available on the system.
+- `Swap used`: Indicates the amount of swap space currently being used.
+- `Swap free`: Represents the amount of swap space available and not used.
