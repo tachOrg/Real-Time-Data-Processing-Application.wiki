@@ -7,3 +7,7 @@ To make use of InfluxDB you need to move the data from the DynamoDB table to ano
 - Using Rockset you can make a connection to Grafana, in this [link](https://rockset.com/docs/grafana/) you can validate in detail the steps to follow to make this connection.
 
 - Configure an API with AWS AppSync to make use of GraphQL; this will expose the DynamoDB data and its respective consumption from Grafana.
+
+### Conclusion
+
+AWS AppSync seems like the cheapest and most plausible solution. Let's go with it!
